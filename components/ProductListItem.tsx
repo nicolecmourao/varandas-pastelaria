@@ -36,7 +36,7 @@ export default function ProductListItem({ product }: ProductListItemProps) {
         <button
           type="button"
           onClick={() => setShowModal(true)}
-          className="flex-shrink-0 mt-1 rounded-2xl bg-orange-500 text-white px-4 py-2 text-xs font-semibold transition hover:bg-orange-600"
+          className="flex-shrink-0 mt-1 rounded-2xl bg-brand-500 text-white px-4 py-2 text-xs font-semibold transition hover:bg-brand-600"
         >
           Adicionar
         </button>

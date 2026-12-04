@@ -69,7 +69,7 @@ export default function MenuGrid() {
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Buscar no cardápio (ex.: calabresa, suco)"
           aria-label="Buscar no cardápio"
-          className="w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+          className="w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
         />
         <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
           {categories.map((category) => (
@@ -77,7 +77,7 @@ export default function MenuGrid() {
               key={category}
               type="button"
               onClick={() => goToCategory(category)}
-              className="flex-shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-orange-300 hover:text-orange-700"
+              className="flex-shrink-0 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-brand-300 hover:text-brand-700"
             >
               {category}
             </button>

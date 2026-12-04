@@ -118,7 +118,7 @@ export default function AddItemModal({ product, onClose }: AddItemModalProps) {
                   }}
                   className={`p-4 rounded-2xl border-2 transition ${
                     selectedSize === 'P'
-                      ? 'border-orange-500 bg-orange-50'
+                      ? 'border-brand-500 bg-brand-50'
                       : 'border-slate-200 bg-white'
                   }`}
                 >
@@ -135,7 +135,7 @@ export default function AddItemModal({ product, onClose }: AddItemModalProps) {
                   }}
                   className={`p-4 rounded-2xl border-2 transition ${
                     selectedSize === 'G'
-                      ? 'border-orange-500 bg-orange-50'
+                      ? 'border-brand-500 bg-brand-50'
                       : 'border-slate-200 bg-white'
                   }`}
                 >
@@ -157,7 +157,7 @@ export default function AddItemModal({ product, onClose }: AddItemModalProps) {
                 onClick={() => setSelectedAddon(undefined)}
                 className={`w-full p-3 rounded-2xl border-2 transition text-left ${
                   selectedAddon === undefined
-                    ? 'border-orange-500 bg-orange-50'
+                    ? 'border-brand-500 bg-brand-50'
                     : 'border-slate-200 bg-white'
                 }`}
               >
@@ -170,7 +170,7 @@ export default function AddItemModal({ product, onClose }: AddItemModalProps) {
                   onClick={() => setSelectedAddon(addon)}
                   className={`w-full p-3 rounded-2xl border-2 transition text-left ${
                     selectedAddon?.name === addon.name
-                      ? 'border-orange-500 bg-orange-50'
+                      ? 'border-brand-500 bg-brand-50'
                       : 'border-slate-200 bg-white'
                   }`}
                 >
@@ -191,7 +191,7 @@ export default function AddItemModal({ product, onClose }: AddItemModalProps) {
             value={observation}
             onChange={(e) => setObservation(e.target.value)}
             placeholder="Ex: Sem cebola, bem frito..."
-            className="w-full p-3 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"
+            className="w-full p-3 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
             rows={3}
           />
         </div>
@@ -211,7 +211,7 @@ export default function AddItemModal({ product, onClose }: AddItemModalProps) {
           disabled={!selectedSize}
           className={`w-full py-3 rounded-2xl font-semibold transition ${
             selectedSize
-              ? 'bg-orange-500 text-white hover:bg-orange-600'
+              ? 'bg-brand-500 text-white hover:bg-brand-600'
               : 'bg-slate-200 text-slate-500 cursor-not-allowed'
           }`}
         >

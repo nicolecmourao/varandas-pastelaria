@@ -26,12 +26,9 @@ export default function CategoryAccordion({
         className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-slate-50"
       >
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-slate-400">
-            {category}
-          </p>
-          <div className="mt-2 flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <h2 className="text-xl font-semibold text-slate-950">{category}</h2>
-            <span className="rounded-full bg-orange-100 px-3 py-1 text-sm font-semibold text-orange-700">
+            <span className="rounded-full bg-brand-100 px-3 py-1 text-sm font-semibold text-brand-700">
               {items.length}
             </span>
           </div>

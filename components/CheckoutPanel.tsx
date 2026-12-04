@@ -130,7 +130,7 @@ export default function CheckoutPanel() {
   return (
     <section className="rounded-[28px] border border-slate-200/80 bg-white/90 p-5 shadow-soft">
       <div className="mb-6">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-orange-500">Checkout</p>
+        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-500">Checkout</p>
         <h2 className="mt-2 text-2xl font-semibold text-slate-950">Finalize seu pedido</h2>
       </div>
 
@@ -142,7 +142,7 @@ export default function CheckoutPanel() {
             value={customerName}
             onChange={(event) => setCustomerName(event.target.value)}
             placeholder="Ex: João"
-            className="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+            className="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
           />
         </label>
 
@@ -156,8 +156,8 @@ export default function CheckoutPanel() {
                 onClick={() => setOrderType(type)}
                 className={`rounded-3xl border px-4 py-3 text-sm font-semibold transition ${
                   orderType === type
-                    ? 'border-orange-500 bg-orange-50 text-orange-700'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-orange-300'
+                    ? 'border-brand-500 bg-brand-50 text-brand-700'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-brand-300'
                 }`}
               >
                 {type}
@@ -176,7 +176,7 @@ export default function CheckoutPanel() {
                 value={street}
                 onChange={(event) => setStreet(event.target.value)}
                 placeholder="Rua"
-                className="mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                className="mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
               />
             </label>
             <label className="block text-sm font-medium text-slate-700">
@@ -186,7 +186,7 @@ export default function CheckoutPanel() {
                 value={number}
                 onChange={(event) => setNumber(event.target.value)}
                 placeholder="Número"
-                className="mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                className="mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
               />
             </label>
             <label className="block text-sm font-medium text-slate-700">
@@ -203,7 +203,7 @@ export default function CheckoutPanel() {
                     setNeighborhood(value);
                   }
                 }}
-                className="mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                className="mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
               >
                 <option value="">Selecione o bairro</option>
                 {neighborhoods.map((n) => (
@@ -222,7 +222,7 @@ export default function CheckoutPanel() {
                   value={neighborhood}
                   onChange={(event) => setNeighborhood(event.target.value)}
                   placeholder="Digite o bairro"
-                  className="mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                  className="mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
                 />
               </label>
             )}
@@ -233,7 +233,7 @@ export default function CheckoutPanel() {
                 value={complement}
                 onChange={(event) => setComplement(event.target.value)}
                 placeholder="Opcional"
-                className="mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                className="mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
               />
             </label>
             <p className="text-xs text-slate-500">
@@ -256,8 +256,8 @@ export default function CheckoutPanel() {
                 onClick={() => setPaymentMethod(method)}
                 className={`rounded-3xl border px-4 py-3 text-sm font-semibold transition ${
                   paymentMethod === method
-                    ? 'border-orange-500 bg-orange-50 text-orange-700'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-orange-300'
+                    ? 'border-brand-500 bg-brand-50 text-brand-700'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-brand-300'
                 }`}
               >
                 {method}
@@ -276,7 +276,7 @@ export default function CheckoutPanel() {
               value={changeAmount}
               onChange={(event) => setChangeAmount(event.target.value)}
               placeholder="Ex: 50"
-              className="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+              className="mt-2 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
             />
           </label>
         )}
@@ -287,7 +287,7 @@ export default function CheckoutPanel() {
             value={notes}
             onChange={(event) => setNotes(event.target.value)}
             placeholder="Ex: Sem cebola, por favor."
-            className="mt-2 h-20 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+            className="mt-2 h-20 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
           />
         </label>
       </div>
@@ -338,7 +338,7 @@ export default function CheckoutPanel() {
         disabled={!canSend}
         className={`mt-6 inline-flex w-full items-center justify-center rounded-3xl px-5 py-4 text-center text-sm font-semibold transition ${
           canSend
-            ? 'bg-orange-500 text-white hover:bg-orange-600'
+            ? 'bg-brand-500 text-white hover:bg-brand-600'
             : 'bg-slate-200 text-slate-500 cursor-not-allowed'
         }`}
       >
@@ -346,7 +346,7 @@ export default function CheckoutPanel() {
       </button>
 
       {sent && (
-        <div className="mt-4 rounded-3xl border border-orange-200 bg-orange-50 px-4 py-4 text-sm text-slate-800">
+        <div className="mt-4 rounded-3xl border border-brand-200 bg-brand-50 px-4 py-4 text-sm text-slate-800">
           <p className="font-semibold">Pedido enviado no WhatsApp?</p>
           <p className="mt-1 text-slate-600">Se já enviou, limpe o carrinho para começar outro pedido.</p>
           <div className="mt-3 flex gap-3">
@@ -358,14 +358,14 @@ export default function CheckoutPanel() {
                 setChangeAmount('');
                 setSent(false);
               }}
-              className="flex-1 rounded-2xl bg-orange-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-orange-600"
+              className="flex-1 rounded-2xl bg-brand-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-600"
             >
               Limpar carrinho
             </button>
             <button
               type="button"
               onClick={() => setSent(false)}
-              className="flex-1 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-orange-300"
+              className="flex-1 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-brand-300"
             >
               Manter
             </button>

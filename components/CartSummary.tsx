@@ -18,10 +18,10 @@ export default function CartSummary() {
     <section className="rounded-[28px] border border-slate-200/80 bg-white/90 p-5 shadow-soft">
       <div className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-orange-500">Carrinho</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-brand-500">Carrinho</p>
           <h2 className="mt-2 text-2xl font-semibold text-slate-950">Seu pedido</h2>
         </div>
-        <span className="rounded-full bg-orange-100 px-3 py-1 text-sm font-semibold text-orange-700">
+        <span className="rounded-full bg-brand-100 px-3 py-1 text-sm font-semibold text-brand-700">
           {cart.length} {cart.length === 1 ? 'item' : 'itens'}
         </span>
       </div>
@@ -66,7 +66,7 @@ export default function CartSummary() {
                   type="button"
                   onClick={() => updateQuantity(item.id, item.quantity + 1)}
                   aria-label={`Aumentar quantidade de ${item.name}`}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-base text-white transition hover:bg-orange-600"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-base text-white transition hover:bg-brand-600"
                 >
                   +
                 </button>
