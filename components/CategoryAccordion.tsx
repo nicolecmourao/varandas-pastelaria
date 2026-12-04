@@ -1,27 +1,28 @@
 'use client';
 
-import { useState } from 'react';
 import { Product } from '../types/product';
 import ProductListItem from './ProductListItem';
 
 interface CategoryAccordionProps {
+  id: string;
   category: string;
   items: Product[];
-  defaultOpen?: boolean;
+  isOpen: boolean;
+  onToggle: () => void;
 }
 
 export default function CategoryAccordion({
+  id,
   category,
   items,
-  defaultOpen = false
+  isOpen,
+  onToggle
 }: CategoryAccordionProps) {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
-
   return (
-    <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+    <section id={id} className="scroll-mt-32 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
       <button
         type="button"
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={onToggle}
         className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-slate-50"
       >
         <div>

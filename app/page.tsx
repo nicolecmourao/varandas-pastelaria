@@ -26,13 +26,13 @@ function PageContent() {
             </div>
             <div className="rounded-3xl bg-orange-50 px-4 py-3 text-slate-900 shadow-sm ring-1 ring-orange-100 sm:px-5">
               <p className="text-sm font-medium">Rápido e sem cadastro</p>
-              <p className="text-xs text-slate-600">A cada atualização o total reflete na hora.</p>
+              <p className="text-xs text-slate-600">Taxa de entrega calculada pelo bairro.</p>
             </div>
           </div>
         </section>
 
         <div className="grid gap-6 xl:grid-cols-[1.8fr_1fr]">
-          <section className="space-y-6">
+          <section className="min-w-0 space-y-6">
             <MenuGrid />
           </section>
           <aside id="order-area" className="space-y-6">

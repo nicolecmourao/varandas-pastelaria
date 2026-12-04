@@ -20,6 +20,8 @@ export default function CheckoutPanel() {
   const setOrderType = useProductStore((state) => state.setOrderType);
   const storeOpen = useStoreOpen();
   const [otherSelected, setOtherSelected] = useState(false);
+  const [sent, setSent] = useState(false);
+  const clearCart = useProductStore((state) => state.clearCart);
   const street = useProductStore((state) => state.street);
   const number = useProductStore((state) => state.number);
   const neighborhood = useProductStore((state) => state.neighborhood);
@@ -50,14 +52,16 @@ export default function CheckoutPanel() {
   const selectValue = isOtherNeighborhood ? OTHER : neighborhood;
   const total = subtotal + (hasDeliveryFee ? deliveryFee : 0);
 
-  const hasRequiredAddress = street.trim() !== '' && number.trim() !== '' && neighborhood.trim() !== '';
-  const canSend =
-    customerName.trim() !== '' &&
-    orderType !== '' &&
-    paymentMethod !== '' &&
-    cart.length > 0 &&
-    (!isDelivery || hasRequiredAddress) &&
-    (!isCash || changeAmount.trim() !== '');
+  // O que ainda falta preencher (aparece embaixo, antes do botão de enviar).
+  const missing: string[] = [];
+  if (customerName.trim() === '') missing.push('seu nome');
+  if (orderType === '') missing.push('entrega ou retirada');
+  if (isDelivery && street.trim() === '') missing.push('a rua');
+  if (isDelivery && number.trim() === '') missing.push('o número');
+  if (isDelivery && neighborhood.trim() === '') missing.push('o bairro');
+  if (paymentMethod === '') missing.push('a forma de pagamento');
+  if (isCash && changeAmount.trim() === '') missing.push('o valor do troco');
+  const canSend = cart.length > 0 && missing.length === 0;
 
   const itemsText = cart
     .map((item) => {
@@ -307,10 +311,12 @@ export default function CheckoutPanel() {
         </div>
       </div>
 
+      {canSend && (
       <details className="mt-4 rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
         <summary className="cursor-pointer font-medium">Ver prévia da mensagem</summary>
         <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-xs text-slate-600">{message}</pre>
       </details>
+      )}
 
       {storeOpen === false && (
         <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
@@ -318,13 +324,17 @@ export default function CheckoutPanel() {
         </p>
       )}
 
-      <div className="mt-4 text-sm text-red-600">
-        {!canSend && 'Preencha todos os campos obrigatórios antes de enviar.'}
-      </div>
+      {!canSend && missing.length > 0 && (
+        <p className="mt-4 text-sm text-red-600">Falta preencher: {missing.join(', ')}.</p>
+      )}
 
       <button
         type="button"
-        onClick={() => canSend && window.open(whatsappUrl, '_blank')}
+        onClick={() => {
+          if (!canSend) return;
+          window.open(whatsappUrl, '_blank');
+          setSent(true);
+        }}
         disabled={!canSend}
         className={`mt-6 inline-flex w-full items-center justify-center rounded-3xl px-5 py-4 text-center text-sm font-semibold transition ${
           canSend
@@ -334,6 +344,34 @@ export default function CheckoutPanel() {
       >
         Enviar para WhatsApp
       </button>
+
+      {sent && (
+        <div className="mt-4 rounded-3xl border border-orange-200 bg-orange-50 px-4 py-4 text-sm text-slate-800">
+          <p className="font-semibold">Pedido enviado no WhatsApp?</p>
+          <p className="mt-1 text-slate-600">Se já enviou, limpe o carrinho para começar outro pedido.</p>
+          <div className="mt-3 flex gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                clearCart();
+                setNotes('');
+                setChangeAmount('');
+                setSent(false);
+              }}
+              className="flex-1 rounded-2xl bg-orange-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-orange-600"
+            >
+              Limpar carrinho
+            </button>
+            <button
+              type="button"
+              onClick={() => setSent(false)}
+              className="flex-1 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-orange-300"
+            >
+              Manter
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
