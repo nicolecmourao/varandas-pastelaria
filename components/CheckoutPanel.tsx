@@ -5,9 +5,9 @@ import { useProductStore } from '../store/productStore';
 import { formatCurrency } from '../lib/format';
 import { getDeliveryFee, neighborhoods } from '../data/deliveryFees';
 import { HOURS_TEXT } from '../lib/storeHours';
+import { WHATSAPP_NUMBER } from '../data/siteConfig';
 import { useStoreOpen } from './StoreHoursBanner';
 
-const phoneNumber = '5569992289480';
 const orderTypes = ['Entrega', 'Retirada'] as const;
 const paymentOptions = ['Pix', 'Dinheiro', 'Cartão de crédito', 'Cartão de débito'] as const;
 const OTHER = '__outro__';
@@ -125,7 +125,7 @@ export default function CheckoutPanel() {
 
   const message = messageLines.join('\n');
 
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
   return (
     <section className="rounded-[28px] border border-slate-200/80 bg-white/90 p-5 shadow-soft">

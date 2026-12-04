@@ -47,6 +47,15 @@ export default function AddItemModal({ product, onClose }: AddItemModalProps) {
   const isSuco = product.category === 'Sucos Naturais';
   const hasNoSize = NO_SIZE_CATEGORIES.includes(product.category);
 
+  // Fecha a janelinha com a tecla Esc.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   // Auto-select size for categories without size option
   useEffect(() => {
     if (hasNoSize) {
@@ -75,6 +84,9 @@ export default function AddItemModal({ product, onClose }: AddItemModalProps) {
     <div
       className="fixed inset-0 z-[70] bg-black/50 flex items-end"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Adicionar ${product.name}`}
     >
       <div
         className="w-full bg-white rounded-t-3xl p-5 max-h-[90vh] overflow-y-auto"
@@ -85,6 +97,7 @@ export default function AddItemModal({ product, onClose }: AddItemModalProps) {
           <button
             type="button"
             onClick={onClose}
+            aria-label="Fechar"
             className="text-slate-500 hover:text-slate-700 text-2xl"
           >
             ×

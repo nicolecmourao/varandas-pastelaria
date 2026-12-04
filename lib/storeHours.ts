@@ -1,8 +1,6 @@
-// Horário de funcionamento: segunda a sábado, das 15h às 22h (horário de Manaus/Porto Velho).
-export const OPEN_HOUR = 15;
-export const CLOSE_HOUR = 22;
-const OPEN_DAYS = [1, 2, 3, 4, 5, 6]; // 0 = domingo
-const TIME_ZONE = 'America/Manaus';
+import { CLOSE_HOUR, OPEN_DAYS, OPEN_HOUR, TIME_ZONE } from '../data/siteConfig';
+
+// O horário (dias, abre/fecha) é definido em data/siteConfig.ts.
 
 const WEEKDAYS: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 
