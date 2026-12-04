@@ -35,7 +35,7 @@ export default function FloatingCartButton() {
     <button
       type="button"
       onClick={handleClick}
-      className="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-full border border-orange-200 bg-orange-500 px-4 py-3 text-sm font-semibold text-white shadow-[0_12px_35px_rgba(249,115,22,0.35)] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] md:hidden"
+      className="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-full border border-orange-200 bg-orange-500 px-4 py-3 text-sm font-semibold text-white shadow-[0_12px_35px_rgba(249,115,22,0.35)] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] xl:hidden"
       aria-label={`Ver carrinho com ${totalItems} item${totalItems === 1 ? '' : 's'}`}
     >
       <span className="text-lg" aria-hidden="true">

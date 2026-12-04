@@ -35,7 +35,10 @@ function PageContent() {
           <section className="min-w-0 space-y-6">
             <MenuGrid />
           </section>
-          <aside id="order-area" className="space-y-6">
+          <aside
+            id="order-area"
+            className="space-y-6 xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] xl:self-start xl:overflow-y-auto"
+          >
             <div id="cart-section">
               <CartSummary />
             </div>
