@@ -1,10 +1,10 @@
 // Reserva somada a TODA taxa de entrega (R$), para cobrir o aumento da Juma em dia de chuva.
-// Hoje está zerada (R$ 0): vale o valor da tabela. Para somar R$ 1 ou R$ 2, altere só este número.
-export const RAIN_BUFFER = 0;
+// Hoje: R$ 2 (taxa mostrada = valor da tabela + 2). Para mudar, altere só este número.
+export const RAIN_BUFFER = 2;
 
 export interface Neighborhood {
   name: string;
-  /** Valor base (média da Juma), sem a reserva da chuva. */
+  /** Valor base (média da Juma), sem a reserva da chuva (RAIN_BUFFER). */
   fee: number;
   /** true = valor estimado pela proximidade com bairros já tabelados (conferir). */
   estimated?: boolean;
@@ -17,14 +17,14 @@ export const neighborhoods: Neighborhood[] = [
   { name: 'Aponiã', fee: 6 },
   { name: 'Areal', fee: 12 },
   { name: 'Areia Branca', fee: 16, estimated: true },
-  { name: 'Arigolândia', fee: 11, estimated: true },
+  { name: 'Arigolândia', fee: 12, estimated: true },
   { name: 'Baixa da União', fee: 12 },
   { name: 'Balsa', fee: 12, estimated: true },
-  { name: 'Caiari', fee: 11, estimated: true },
+  { name: 'Caiari', fee: 12, estimated: true },
   { name: 'Caladinho', fee: 13 },
   { name: 'Cascalheira', fee: 17, estimated: true },
   { name: 'Castanheira', fee: 17 },
-  { name: 'Centro', fee: 11 },
+  { name: 'Centro', fee: 12 },
   { name: 'Cidade do Lobo', fee: 15, estimated: true },
   { name: 'Cidade Jardim', fee: 20, estimated: true },
   { name: 'Cidade Nova', fee: 16 },
@@ -38,7 +38,7 @@ export const neighborhoods: Neighborhood[] = [
   { name: 'Escola de Polícia', fee: 14 },
   { name: 'Esperança da Comunidade', fee: 12, estimated: true },
   { name: 'Flodoaldo Pontes Pinto', fee: 8 },
-  { name: 'Igarapé', fee: 9, estimated: true },
+  { name: 'Igarapé', fee: 8 },
   { name: 'Industrial', fee: 9 },
   { name: 'Jardim Eldorado', fee: 15, estimated: true },
   { name: 'Jardim Santana', fee: 18, estimated: true },
@@ -64,7 +64,7 @@ export const neighborhoods: Neighborhood[] = [
   { name: 'Rio Madeira', fee: 9 },
   { name: 'Ronaldo Aragão', fee: 19 },
   { name: 'Roque', fee: 14 },
-  { name: 'Santa Bárbara', fee: 11, estimated: true },
+  { name: 'Santa Bárbara', fee: 12, estimated: true },
   { name: 'São Cristóvão', fee: 13 },
   { name: 'São Francisco', fee: 17, estimated: true },
   { name: 'São João Bosco', fee: 11 },
