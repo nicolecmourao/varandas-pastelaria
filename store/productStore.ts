@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import { Product, CartItem, Addon } from '../types/product';
 import productsData from '../data/products.json';
 
@@ -9,7 +10,7 @@ interface ProductState {
   products: Product[];
   cart: CartItem[];
   customerName: string;
-  orderType: 'Entrega' | 'Retirada';
+  orderType: '' | 'Entrega' | 'Retirada';
   street: string;
   number: string;
   neighborhood: string;
@@ -32,11 +33,13 @@ interface ProductState {
   clearCart: () => void;
 }
 
-export const useProductStore = create<ProductState>((set, get) => ({
+export const useProductStore = create<ProductState>()(
+  persist(
+    (set, get) => ({
   products: productsData as Product[],
   cart: [],
   customerName: '',
-  orderType: 'Entrega',
+  orderType: '',
   street: '',
   number: '',
   neighborhood: '',
@@ -116,8 +119,40 @@ export const useProductStore = create<ProductState>((set, get) => ({
     });
   },
   clearCart: () => set({ cart: [] })
-}));
+    }),
+    {
+      // Guarda no navegador do cliente: dados de entrega/pagamento e carrinho.
+      // Observações e troco ficam de fora (mudam a cada pedido).
+      name: 'varandas-pastelaria',
+      version: 1,
+      skipHydration: true, // reidrata no ProductProvider, depois da montagem (site estático)
+      partialize: (state) => ({
+        cart: state.cart,
+        customerName: state.customerName,
+        orderType: state.orderType,
+        street: state.street,
+        number: state.number,
+        neighborhood: state.neighborhood,
+        complement: state.complement,
+        paymentMethod: state.paymentMethod
+      }),
+      // Descarta do carrinho salvo produtos que não existem mais no cardápio.
+      merge: (persisted, current) => {
+        const saved = (persisted ?? {}) as Partial<ProductState>;
+        const ids = new Set(current.products.map((p) => p.id));
+        return {
+          ...current,
+          ...saved,
+          cart: (saved.cart ?? []).filter((item) => ids.has(item.productId))
+        };
+      }
+    }
+  )
+);
 
 export function ProductProvider({ children }: { children: React.ReactNode }) {
+  React.useEffect(() => {
+    useProductStore.persist.rehydrate();
+  }, []);
   return React.createElement(React.Fragment, null, children);
 }

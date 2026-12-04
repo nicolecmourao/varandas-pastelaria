@@ -2,17 +2,14 @@
 
 import { useMemo, useState } from 'react';
 import { useProductStore } from '../store/productStore';
+import { getDeliveryFee, neighborhoods } from '../data/deliveryFees';
+import { HOURS_TEXT } from '../lib/storeHours';
+import { useStoreOpen } from './StoreHoursBanner';
 
 const phoneNumber = '5569992289480';
 const orderTypes = ['Entrega', 'Retirada'] as const;
 const paymentOptions = ['Pix', 'Dinheiro', 'Cartão de crédito', 'Cartão de débito'] as const;
-const deliveryFees: Record<string, number> = {
-  Centro: 5,
-  'Agenor de Carvalho': 7,
-  Aponiã: 8,
-  Caladinho: 6,
-  'Cidade Nova': 10
-};
+const OTHER = '__outro__';
 
 const formatCurrency = (value: number) => value.toFixed(2);
 
@@ -21,7 +18,10 @@ export default function CheckoutPanel() {
   const removeItem = useProductStore((state) => state.removeItem);
   const updateQuantity = useProductStore((state) => state.updateQuantity);
   const customerName = useProductStore((state) => state.customerName);
-  const [orderType, setOrderType] = useState<'' | 'Entrega' | 'Retirada'>('');
+  const orderType = useProductStore((state) => state.orderType);
+  const setOrderType = useProductStore((state) => state.setOrderType);
+  const storeOpen = useStoreOpen();
+  const [otherSelected, setOtherSelected] = useState(false);
   const street = useProductStore((state) => state.street);
   const number = useProductStore((state) => state.number);
   const neighborhood = useProductStore((state) => state.neighborhood);
@@ -45,8 +45,11 @@ export default function CheckoutPanel() {
 
   const isDelivery = orderType === 'Entrega';
   const isCash = paymentMethod === 'Dinheiro';
-  const deliveryFee = isDelivery && neighborhood ? deliveryFees[neighborhood] ?? 0 : 0;
-  const hasDeliveryFee = isDelivery && neighborhood in deliveryFees;
+  const knownFee = isDelivery ? getDeliveryFee(neighborhood) : null;
+  const hasDeliveryFee = knownFee !== null;
+  const deliveryFee = knownFee ?? 0;
+  const isOtherNeighborhood = otherSelected || (neighborhood !== '' && !hasDeliveryFee && isDelivery);
+  const selectValue = isOtherNeighborhood ? OTHER : neighborhood;
   const total = subtotal + (hasDeliveryFee ? deliveryFee : 0);
 
   const hasRequiredAddress = street.trim() !== '' && number.trim() !== '' && neighborhood.trim() !== '';
@@ -186,14 +189,41 @@ export default function CheckoutPanel() {
             </label>
             <label className="block text-sm font-medium text-slate-700">
               Bairro
-              <input
-                type="text"
-                value={neighborhood}
-                onChange={(event) => setNeighborhood(event.target.value)}
-                placeholder="Bairro"
+              <select
+                value={selectValue}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (value === OTHER) {
+                    setOtherSelected(true);
+                    setNeighborhood('');
+                  } else {
+                    setOtherSelected(false);
+                    setNeighborhood(value);
+                  }
+                }}
                 className="mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
-              />
+              >
+                <option value="">Selecione o bairro</option>
+                {neighborhoods.map((n) => (
+                  <option key={n.name} value={n.name}>
+                    {n.name}
+                  </option>
+                ))}
+                <option value={OTHER}>Outro bairro (taxa a confirmar)</option>
+              </select>
             </label>
+            {isOtherNeighborhood && (
+              <label className="block text-sm font-medium text-slate-700">
+                Nome do bairro
+                <input
+                  type="text"
+                  value={neighborhood}
+                  onChange={(event) => setNeighborhood(event.target.value)}
+                  placeholder="Digite o bairro"
+                  className="mt-2 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
+                />
+              </label>
+            )}
             <label className="block text-sm font-medium text-slate-700">
               Complemento / Referência
               <input
@@ -209,7 +239,7 @@ export default function CheckoutPanel() {
                 ? `Taxa de entrega: R$ ${formatCurrency(deliveryFee)}`
                 : neighborhood
                 ? 'Taxa de entrega a confirmar pelo WhatsApp'
-                : 'Digite o bairro para calcular a taxa de entrega.'}
+                : 'Selecione o bairro para calcular a taxa de entrega.'}
             </p>
           </div>
         )}
@@ -333,6 +363,17 @@ export default function CheckoutPanel() {
           <strong>R$ {formatCurrency(total)}</strong>
         </div>
       </div>
+
+      <details className="mt-4 rounded-3xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
+        <summary className="cursor-pointer font-medium">Ver prévia da mensagem</summary>
+        <pre className="mt-3 whitespace-pre-wrap break-words font-sans text-xs text-slate-600">{message}</pre>
+      </details>
+
+      {storeOpen === false && (
+        <p className="mt-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          Estamos fechados agora ({HOURS_TEXT}, horário de Manaus). Seu pedido será respondido quando abrirmos.
+        </p>
+      )}
 
       <div className="mt-4 text-sm text-red-600">
         {!canSend && 'Preencha todos os campos obrigatórios antes de enviar.'}

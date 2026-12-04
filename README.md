@@ -1,32 +1,39 @@
 # Varandas Pastelaria
 
-Aplicação web com Next.js 15, TypeScript e Tailwind CSS para cardápio digital de pastelaria.
+Cardápio digital de pastelaria feito com Next.js 15, TypeScript, Tailwind CSS e Zustand. O pedido é enviado para o WhatsApp da loja por link `wa.me`.
 
 ## Funcionalidades
 
-- Lista de produtos agrupados por categorias
-- Carrinho de compras com total automático
-- Checkout com nome, tipo de pedido e observação
-- Envio do pedido para WhatsApp via link `wa.me`
-- Layout mobile-first e interface simples
+- Cardápio agrupado por categorias, com tamanhos P/G e acréscimos
+- Carrinho com total automático
+- Checkout com nome, entrega ou retirada, endereço, forma de pagamento (com troco para dinheiro) e observações
+- Taxa de entrega calculada pelo bairro escolhido numa lista (bairro fora da lista: taxa "a confirmar")
+- Prévia da mensagem antes de enviar para o WhatsApp
+- Aviso quando a loja está fechada (segunda a sábado, das 15h às 22h, horário de Manaus)
+- Carrinho e dados do cliente ficam salvos no navegador (`localStorage`), para não digitar tudo de novo
+- Layout mobile-first
 
 ## Como rodar
 
-1. Instale as dependências:
-
 ```bash
 npm install
-```
-
-2. Rode o servidor de desenvolvimento:
-
-```bash
 npm run dev
 ```
 
-3. Abra o app em `http://localhost:3000`
+Abra `http://localhost:3000`.
 
-## Observações
+## Onde alterar cada coisa
 
-- O app não usa backend; todos os produtos vêm do arquivo local `data/products.json`.
-- Atualize `phoneNumber` em `components/CheckoutPanel.tsx` para usar o número do WhatsApp da sua pastelaria.
+| O quê | Onde |
+| --- | --- |
+| Produtos e preços | `data/products.json` |
+| Bairros e taxas de entrega | `data/deliveryFees.ts` |
+| Reserva extra para dias de chuva (somada a toda taxa) | `RAIN_BUFFER` em `data/deliveryFees.ts` |
+| Horário de funcionamento | `lib/storeHours.ts` |
+| Número do WhatsApp | `phoneNumber` em `components/CheckoutPanel.tsx` |
+
+## Deploy
+
+O site é exportado como estático (`output: "export"` em `next.config.mjs`). O comando `npm run build` gera a pasta `out/`, que é publicada no Cloudflare Pages. A pasta `out/` está versionada no git; rode `npm run build` antes de commitar para ela refletir as últimas mudanças.
+
+Não há backend: tudo vem de arquivos locais.

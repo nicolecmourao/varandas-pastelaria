@@ -4,6 +4,7 @@ import CartSummary from '../components/CartSummary';
 import CheckoutPanel from '../components/CheckoutPanel';
 import FloatingCartButton from '../components/FloatingCartButton';
 import MenuGrid from '../components/MenuGrid';
+import StoreHoursBanner from '../components/StoreHoursBanner';
 import { ProductProvider, useProductStore } from '../store/productStore';
 
 function PageContent() {
@@ -12,6 +13,7 @@ function PageContent() {
   return (
     <main className="min-h-screen bg-[#f8fafc] px-4 py-6 pb-24 sm:px-6 sm:pb-6">
       <div className="mx-auto max-w-6xl">
+        <StoreHoursBanner />
         <section className="mb-6 rounded-[28px] border border-slate-200/80 bg-white/90 p-5 shadow-soft sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
