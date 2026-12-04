@@ -18,6 +18,7 @@ interface ProductState {
   paymentMethod: 'Pix' | 'Dinheiro' | 'Cartão de crédito' | 'Cartão de débito' | '';
   changeAmount: string;
   notes: string;
+  lastAdded: { label: string; at: number } | null;
   setCustomerName: (name: string) => void;
   setOrderType: (type: 'Entrega' | 'Retirada') => void;
   setStreet: (street: string) => void;
@@ -47,6 +48,7 @@ export const useProductStore = create<ProductState>()(
   paymentMethod: '',
   changeAmount: '',
   notes: '',
+  lastAdded: null,
   setCustomerName: (name) => set({ customerName: name }),
   setOrderType: (type) => set({ orderType: type }),
   setStreet: (street) => set({ street }),
@@ -65,6 +67,8 @@ export const useProductStore = create<ProductState>()(
 
     const uniqueId = `${product.id}-${size}-${addon?.name ?? 'no-addon'}-${observation ?? 'no-obs'}`;
     const existing = get().cart.find((item) => item.id === uniqueId);
+    const label = `${product.name}${product.priceP !== undefined && product.priceG !== undefined ? ` (${size})` : ''}`;
+    const lastAdded = { label, at: Date.now() };
 
     if (existing) {
       set({
@@ -72,7 +76,8 @@ export const useProductStore = create<ProductState>()(
           item.id === uniqueId
             ? { ...item, quantity: item.quantity + 1 }
             : item
-        )
+        ),
+        lastAdded
       });
       return;
     }
@@ -87,7 +92,8 @@ export const useProductStore = create<ProductState>()(
         addon,
         observation,
         quantity: 1
-      }]
+      }],
+      lastAdded
     });
   },
   removeItem: (itemId) => {

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Product } from '../types/product';
 import AddItemModal from './AddItemModal';
+import { formatCurrency } from '../lib/format';
 
 interface ProductListItemProps {
   product: Product;
@@ -14,7 +15,7 @@ export default function ProductListItem({ product }: ProductListItemProps) {
   const hasP = product.priceP !== undefined;
   const hasG = product.priceG !== undefined;
 
-  const formatPrice = (value?: number) => (value !== undefined ? value.toFixed(2) : '0.00');
+  const formatPrice = (value?: number) => formatCurrency(value ?? 0);
 
   const priceLabel = hasP && hasG
     ? `P R$ ${formatPrice(product.priceP)} | G R$ ${formatPrice(product.priceG)}`

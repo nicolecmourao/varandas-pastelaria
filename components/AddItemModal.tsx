@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Product, Addon } from '../types/product';
 import { useProductStore } from '../store/productStore';
+import { formatCurrency } from '../lib/format';
 
 interface AddItemModalProps {
   product: Product;
@@ -58,7 +59,7 @@ export default function AddItemModal({ product, onClose }: AddItemModalProps) {
     ? ADDON_OPTIONS[product.category as 'Pastéis Salgados' | 'Sucos Naturais']?.[selectedSize] || []
     : [];
 
-  const formatPrice = (value?: number) => (value !== undefined ? value.toFixed(2) : '0.00');
+  const formatPrice = (value?: number) => formatCurrency(value ?? 0);
   const basePrice = selectedSize === 'G'
     ? product.priceG ?? product.priceP ?? 0
     : product.priceP ?? product.priceG ?? 0;
@@ -72,7 +73,7 @@ export default function AddItemModal({ product, onClose }: AddItemModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/50 flex items-end"
+      className="fixed inset-0 z-[70] bg-black/50 flex items-end"
       onClick={onClose}
     >
       <div

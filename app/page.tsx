@@ -1,5 +1,6 @@
 'use client';
 
+import AddedToast from '../components/AddedToast';
 import CartSummary from '../components/CartSummary';
 import CheckoutPanel from '../components/CheckoutPanel';
 import FloatingCartButton from '../components/FloatingCartButton';
@@ -34,7 +35,7 @@ function PageContent() {
           <section className="space-y-6">
             <MenuGrid />
           </section>
-          <aside className="space-y-6">
+          <aside id="order-area" className="space-y-6">
             <div id="cart-section">
               <CartSummary />
             </div>
@@ -43,6 +44,7 @@ function PageContent() {
         </div>
       </div>
       <FloatingCartButton />
+      <AddedToast />
     </main>
   );
 }

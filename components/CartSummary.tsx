@@ -2,9 +2,12 @@
 
 import { useMemo } from 'react';
 import { useProductStore } from '../store/productStore';
+import { formatCurrency } from '../lib/format';
 
 export default function CartSummary() {
   const cart = useProductStore((state) => state.cart);
+  const removeItem = useProductStore((state) => state.removeItem);
+  const updateQuantity = useProductStore((state) => state.updateQuantity);
 
   const total = useMemo(
     () => cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
@@ -28,13 +31,45 @@ export default function CartSummary() {
           <p className="text-sm leading-6 text-slate-600">Adicione um item para começar seu pedido.</p>
         ) : (
           cart.map((item) => (
-            <div key={`${item.id}-${item.size}`} className="rounded-3xl bg-slate-50 px-4 py-3">
-              <div className="flex items-center justify-between gap-4">
+            <div key={item.id} className="rounded-3xl bg-slate-50 px-4 py-3">
+              <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-slate-950">{item.name} • {item.size}</p>
-                  <p className="mt-1 text-xs text-slate-500">Qtd: {item.quantity}</p>
+                  <p className="text-sm font-semibold text-slate-950">
+                    {item.name} • {item.size}
+                  </p>
+                  {item.addon && (
+                    <p className="mt-1 text-xs text-slate-600">
+                      Acréscimo: {item.addon.name} (+ R$ {formatCurrency(item.addon.price)})
+                    </p>
+                  )}
+                  {item.observation && (
+                    <p className="mt-1 text-xs text-slate-600">Obs: {item.observation}</p>
+                  )}
                 </div>
-                <p className="text-sm font-semibold text-slate-900">R$ {(item.price * item.quantity).toFixed(2)}</p>
+                <p className="flex-shrink-0 text-sm font-semibold text-slate-900">
+                  R$ {formatCurrency(item.price * item.quantity)}
+                </p>
+              </div>
+              <div className="mt-3 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => removeItem(item.id)}
+                  aria-label={`Diminuir quantidade de ${item.name}`}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-200 text-base text-slate-700 transition hover:bg-slate-300"
+                >
+                  −
+                </button>
+                <span className="min-w-[1.5rem] text-center text-sm font-semibold text-slate-700">
+                  {item.quantity}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                  aria-label={`Aumentar quantidade de ${item.name}`}
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-base text-white transition hover:bg-orange-600"
+                >
+                  +
+                </button>
               </div>
             </div>
           ))
@@ -43,8 +78,8 @@ export default function CartSummary() {
 
       <div className="mt-6 rounded-3xl bg-slate-50 px-4 py-4">
         <div className="flex items-center justify-between text-sm text-slate-600">
-          <span>Total</span>
-          <strong className="text-base text-slate-950">R$ {total.toFixed(2)}</strong>
+          <span>Subtotal</span>
+          <strong className="text-base text-slate-950">R$ {formatCurrency(total)}</strong>
         </div>
       </div>
     </section>

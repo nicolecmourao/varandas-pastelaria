@@ -1,17 +1,29 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useProductStore } from '../store/productStore';
 
 export default function FloatingCartButton() {
   const cart = useProductStore((state) => state.cart);
+
+  // Esconde o botão enquanto o carrinho/checkout já está na tela (senão ele tapa os campos).
+  const [orderAreaVisible, setOrderAreaVisible] = useState(false);
+  useEffect(() => {
+    const el = document.getElementById('order-area');
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setOrderAreaVisible(entry.isIntersecting), {
+      threshold: 0.15
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const totalItems = useMemo(
     () => cart.reduce((sum, item) => sum + item.quantity, 0),
     [cart]
   );
 
-  if (cart.length === 0) {
+  if (cart.length === 0 || orderAreaVisible) {
     return null;
   }
 

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useProductStore } from '../store/productStore';
+import { formatCurrency } from '../lib/format';
 import { getDeliveryFee, neighborhoods } from '../data/deliveryFees';
 import { HOURS_TEXT } from '../lib/storeHours';
 import { useStoreOpen } from './StoreHoursBanner';
@@ -11,12 +12,9 @@ const orderTypes = ['Entrega', 'Retirada'] as const;
 const paymentOptions = ['Pix', 'Dinheiro', 'Cartão de crédito', 'Cartão de débito'] as const;
 const OTHER = '__outro__';
 
-const formatCurrency = (value: number) => value.toFixed(2);
 
 export default function CheckoutPanel() {
   const cart = useProductStore((state) => state.cart);
-  const removeItem = useProductStore((state) => state.removeItem);
-  const updateQuantity = useProductStore((state) => state.updateQuantity);
   const customerName = useProductStore((state) => state.customerName);
   const orderType = useProductStore((state) => state.orderType);
   const setOrderType = useProductStore((state) => state.setOrderType);
@@ -288,61 +286,6 @@ export default function CheckoutPanel() {
             className="mt-2 h-20 w-full rounded-3xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-100"
           />
         </label>
-
-        {/* Carrinho */}
-        {cart.length > 0 && (
-          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
-            <p className="mb-3 text-sm font-semibold text-slate-700">Carrinho</p>
-            <div className="space-y-3">
-              {cart.map((item) => (
-                <div
-                  key={item.id}
-                  className="rounded-2xl bg-white p-3 border border-slate-200"
-                >
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <div className="flex-1">
-                      <p className="text-sm font-semibold text-slate-900">
-                        {item.quantity}x {item.name} ({item.size})
-                      </p>
-                      {item.addon && (
-                        <p className="text-xs text-slate-600 mt-1">
-                          Acréscimo: {item.addon.name} (+ R$ {formatCurrency(item.addon.price)})
-                        </p>
-                      )}
-                      {item.observation && (
-                        <p className="text-xs text-slate-600 mt-1">
-                          Obs: {item.observation}
-                        </p>
-                      )}
-                    </div>
-                    <p className="text-sm font-semibold text-slate-900 flex-shrink-0">
-                      R$ {formatCurrency(item.price * item.quantity)}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 pt-2 border-t border-slate-200">
-                    <button
-                      type="button"
-                      onClick={() => removeItem(item.id)}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-slate-700 text-sm hover:bg-slate-300 transition"
-                    >
-                      −
-                    </button>
-                    <span className="flex-1 text-center text-xs font-semibold text-slate-700">
-                      {item.quantity}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-white text-sm hover:bg-orange-600 transition"
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
 
       <div className="mt-6 rounded-3xl bg-slate-50 px-5 py-4 text-sm text-slate-700">
